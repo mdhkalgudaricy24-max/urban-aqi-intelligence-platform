@@ -102,7 +102,7 @@ aqi-intelligence-platform/
 
 ```env
 POSTGRES_USER=aqi_admin
-POSTGRES_PASSWORD=secure_aqi_pass_2026
+POSTGRES_PASSWORD=YOUR PASSWORD HERE
 POSTGRES_HOST=localhost
 POSTGRES_PORT=5432
 POSTGRES_DB=aqi_intelligence_db
