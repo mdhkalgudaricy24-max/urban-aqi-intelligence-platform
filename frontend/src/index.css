@@ -1,0 +1,32 @@
+/* frontend/src/index.css */
+
+/* Tailwind base layers */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Global resets ───────────────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin:  0;
+  padding: 0;
+  height:  100%;
+  width:   100%;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f8fafc;  /* slate-50 */
+}
+
+/* ── Leaflet map override: ensure map fills its container ────────────────── */
+.leaflet-container {
+  height: 100%;
+  width:  100%;
+  border-radius: 0.75rem;
+}

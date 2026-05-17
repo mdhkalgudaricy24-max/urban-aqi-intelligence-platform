@@ -1,0 +1,45 @@
+# docker-compose.yml
+
+version: '3.8'
+
+services:
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: aqi_postgis_db
+    restart: always
+    environment:
+      # These must match the values expected by your backend/.env file
+      POSTGRES_USER: aqi_admin
+      POSTGRES_PASSWORD: secure_aqi_pass_2026
+      POSTGRES_DB: aqi_intelligence_db
+    ports:
+      - "5432:5432"
+    volumes:
+      # Persists actual database data across container restarts
+      - postgres_data:/var/lib/postgresql/data
+      # Mounts the init.sql script to run on FIRST boot only to enable PostGIS
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U aqi_admin -d aqi_intelligence_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: aqi_pgadmin
+    restart: always
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@aqi.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "5050:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+
+volumes:
+  postgres_data:
+  pgadmin_data:
